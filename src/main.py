@@ -81,6 +81,26 @@ def save_password():
                 website_entry.delete(0, END)
                 password_entry.delete(0, END)
 
+# ************************************************** FIND PASSWORD ************************************************** #
+
+# Search the details in the file for entered website
+def find_password():
+    """Find the details for the searched website."""
+    website = website_entry.get()
+    # Tell the user if details are found or not
+    try:
+        with open('data.json') as data_file:
+            data = json.load(data_file)
+    except FileNotFoundError:
+        messagebox.showerror(title='File Not Found',message='No data file found. Please save some details first.')
+    else:
+        if website in data:
+            email = data[website]['email']
+            password = data[website]['password']
+            messagebox.showinfo(title=website, message=f'Email: {email}\nPassword: {password}')
+        else:
+            messagebox.showinfo(title='Not Found',message=f'No details found for {website}.')
+
 # **************************************************** GUI SETUP **************************************************** #
 
 BG_COLOR = '#fdfffc'
@@ -123,7 +143,7 @@ password_entry = Entry(width=40)
 password_entry.grid(row=3, column=1)
 
 # Create buttons
-search_button = Button(text='Search', width=9, bg=BUTTON_COLOR, fg=LABEL_COLOR)
+search_button = Button(text='Search', width=9, bg=BUTTON_COLOR, fg=LABEL_COLOR, command=find_password)
 search_button.grid(row=1, column=2)
 
 generate_button = Button(text='Generate', width=9, bg=BUTTON_COLOR, fg=LABEL_COLOR, command=generate_password)
