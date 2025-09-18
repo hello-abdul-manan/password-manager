@@ -1,6 +1,36 @@
 from tkinter import *
 from tkinter import messagebox
+from random import randint, choice, shuffle
+import pyperclip
 import json
+
+# ************************************************ GENERATE PASSWORD ************************************************ #
+
+LOWERCASE_LETTERS = ['a', 'b', 'c', 'd', 'e', 'f', 'g', 'h', 'i', 'j', 'k', 'l', 'm',
+                     'n', 'o', 'p', 'q', 'r', 's', 't','u', 'v','w', 'x', 'y', 'z']
+UPPERCASE_LETTERS = ['A', 'B', 'C', 'D', 'E', 'F', 'G', 'H', 'I', 'J', 'K', 'L', 'M',
+                     'N', 'O', 'P', 'Q', 'R','S', 'T','U', 'V', 'W', 'X', 'Y', 'Z']
+SYMBOLS = ['`', '~', '!', '@', '#', '$', '%', '^', '&', '*', '(', ')', '-','_', '=',
+           '+', '|', ';', ':', "'", '"', ',','<', '.', '>', '/', '?']
+NUMBERS = ['0', '1', '2', '3', '4', '5', '6', '7', '8', '9']
+
+# Generate a random password
+def generate_password():
+    """Generate a password by randomly choosing letters, symbols and numbers."""
+    # Create a list of randomly chose letters, symbols and numbers
+    lower_chars = [choice(LOWERCASE_LETTERS) for _ in range(randint(4, 6))]
+    upper_chars = [choice(UPPERCASE_LETTERS) for _ in range(randint(4, 6))]
+    sym_chars = [choice(SYMBOLS) for _ in range(randint(2, 4))]
+    num_chars = [choice(NUMBERS) for _ in range(randint(2, 4))]
+    password_list = lower_chars + upper_chars + num_chars + sym_chars
+
+    # Make a string by shuffling the list
+    shuffle(password_list)
+    password = ''.join(password_list)
+
+    # Add generated password to entry and clipboard
+    password_entry.insert(0, password)
+    pyperclip.copy(password)
 
 # ************************************************** SAVE PASSWORD ************************************************** #
 
@@ -96,8 +126,8 @@ password_entry.grid(row=3, column=1)
 search_button = Button(text='Search', width=9, bg=BUTTON_COLOR, fg=LABEL_COLOR)
 search_button.grid(row=1, column=2)
 
-gen_pass_button = Button(text='Generate', width=9, bg=BUTTON_COLOR, fg=LABEL_COLOR)
-gen_pass_button.grid(row=3, column=2)
+generate_button = Button(text='Generate', width=9, bg=BUTTON_COLOR, fg=LABEL_COLOR, command=generate_password)
+generate_button.grid(row=3, column=2)
 
 add_button = Button(text='Add', width=45, bg=BUTTON_COLOR, fg=LABEL_COLOR, command=save_password)
 add_button.grid(row=4, column=1, columnspan=2)
